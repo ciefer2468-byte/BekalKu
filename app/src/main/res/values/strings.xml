@@ -144,7 +144,7 @@
     <string name="reminder_off">Pengingat dimatikan</string>
     <string name="permission_denied">Izin notifikasi ditolak, pengingat tidak dapat diaktifkan.</string>
     <string name="about_title">Tentang Aplikasi</string>
-    <string name="about_desc">BekalKu membantu merencanakan dan mengelola menu bekal harian.\nDibuat oleh Muhammad Raihann Azhari (240170129)</string>
+    <string name="about_desc">BekalKu membantu merencanakan dan mengelola menu bekal harian.</string>
     <string name="version_format">Versi %1$s</string>
     <string name="btn_logout">Keluar</string>
     <string name="logout_title">Keluar dari akun?</string>
@@ -216,4 +216,12 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
+
+    <!-- Terjemahan -->
+    <string name="btn_translate">Terjemahkan ke Bahasa Indonesia</string>
+    <string name="btn_show_original">Tampilkan bahasa asli</string>
+    <string name="translating_short">Menerjemahkan…</string>
+    <string name="translating_hint">Pertama kali, model bahasa (±30 MB) diunduh dulu. Mohon tunggu sebentar.</string>
+    <string name="error_translate_download">Gagal mengunduh model bahasa. Periksa internet lalu coba lagi.</string>
+    <string name="error_translate">Gagal menerjemahkan. Silakan coba lagi.</string>
 </resources>

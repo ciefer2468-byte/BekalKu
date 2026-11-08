@@ -34,31 +34,61 @@ class InspirationBottomSheet : BottomSheetDialogFragment() {
         stateController = StateController(binding.stateView)
         binding.btnShuffle.setOnClickListener { viewModel.load(force = true) }
 
-        viewModel.state.observe(viewLifecycleOwner) { state ->
-            when (state) {
-                UiState.Loading -> {
-                    binding.content.isVisible = false
-                    stateController.loading()
+        binding.btnTranslate.setOnClickListener {
+            if (viewModel.translation.value is TranslationState.Done) viewModel.showOriginal() else viewModel.translate()
+        }
+        viewModel.state.observe(viewLifecycleOwner) { render() }
+        viewModel.translation.observe(viewLifecycleOwner) { render() }
+        viewModel.load()
+    }
+
+    private fun render() {
+        when (val state = viewModel.state.value) {
+            null, UiState.Loading -> {
+                binding.content.isVisible = false
+                stateController.loading()
+            }
+            is UiState.Error -> {
+                binding.content.isVisible = false
+                val message = if (state.message == InspirationViewModel.ERROR_NETWORK) {
+                    R.string.error_network
+                } else {
+                    R.string.error_server
                 }
-                is UiState.Error -> {
-                    binding.content.isVisible = false
-                    val message = if (state.message == InspirationViewModel.ERROR_NETWORK) {
-                        R.string.error_network
-                    } else {
-                        R.string.error_server
-                    }
-                    stateController.show(
-                        R.drawable.ic_error, R.string.error_title, getString(message), R.string.retry
-                    ) { viewModel.load(force = true) }
-                }
-                is UiState.Success -> {
-                    stateController.hide()
-                    binding.content.isVisible = true
-                    bind(state.data)
-                }
+                stateController.show(
+                    R.drawable.ic_error, R.string.error_title, getString(message), R.string.retry
+                ) { viewModel.load(force = true) }
+            }
+            is UiState.Success -> {
+                stateController.hide()
+                binding.content.isVisible = true
+                val translation = viewModel.translation.value
+                bind((translation as? TranslationState.Done)?.item ?: state.data)
+                renderTranslateButton(translation)
             }
         }
-        viewModel.load()
+    }
+
+    private fun renderTranslateButton(translation: TranslationState?) {
+        binding.tvTranslateStatus.isVisible = false
+        binding.btnTranslate.isEnabled = true
+        when (translation) {
+            TranslationState.Loading -> {
+                binding.btnTranslate.isEnabled = false
+                binding.btnTranslate.setText(R.string.translating_short)
+                binding.tvTranslateStatus.setText(R.string.translating_hint)
+                binding.tvTranslateStatus.isVisible = true
+            }
+            is TranslationState.Done -> binding.btnTranslate.setText(R.string.btn_show_original)
+            is TranslationState.Failed -> {
+                binding.btnTranslate.setText(R.string.btn_translate)
+                binding.tvTranslateStatus.setText(
+                    if (translation.download) R.string.error_translate_download else R.string.error_translate
+                )
+                binding.tvTranslateStatus.isVisible = true
+            }
+            else -> binding.btnTranslate.setText(R.string.btn_translate)
+        }
     }
 
     private fun bind(item: Inspiration) {
