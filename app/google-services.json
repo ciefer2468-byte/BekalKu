@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "659095738484",
-    "project_id": "bekalku-89d42",
-    "storage_bucket": "bekalku-89d42.firebasestorage.app"
+    "project_number": "49257175949",
+    "project_id": "bekalku-5351e",
+    "storage_bucket": "bekalku-5351e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:659095738484:android:f8cc0385e46fb7ba0bd921",
+        "mobilesdk_app_id": "1:49257175949:android:71dc94c2dd9ba9a8db7bc4",
         "android_client_info": {
           "package_name": "com.unimal.uas_240170129_muhammad_raihann_azhari"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBTnJwu5_OashPirOpY8Cm5VbNlMyhjHjc"
+          "current_key": "AIzaSyCqyXs8TLyds_PYFA_amJSKjvGoFHbMqI0"
         }
       ],
       "services": {
